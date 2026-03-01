@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  /* sampled / inspired from your PPT illustration */
+  --bg: 224 224 224;       /* #E0E0E0 */
+  --card: 247 244 239;     /* warm off-white */
+  --tint: 240 220 192;     /* #F0DCC0 peach */
+  --tint2: 240 240 200;    /* #F0F0C8 butter */
+  --accent: 140 160 80;    /* #8CA050 leaf */
+  --accent2: 110 140 70;   /* deeper leaf */
+  --text: 20 20 20;
+  --muted: 85 85 85;
+}
+
+html, body{
+  height: 100%;
+}
+
+body{
+  font-family: theme(fontFamily.system);
+  color: rgb(var(--text));
+  background: rgb(var(--bg));
+}
+
+::selection{
+  background: rgb(var(--tint));
+}
+
+@layer components{
+  .glass{
+    background: color-mix(in srgb, rgb(var(--card)) 72%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .hairline{
+    border-color: color-mix(in srgb, rgb(var(--text)) 12%, transparent);
+  }
+}
+
+.formula-inline .katex {
+  font-size: 1em;
+}
+
+.formula-block .katex {
+  font-size: 1.08rem;
+}
+
+.formula-block .katex-display {
+  margin: 0;
+}
